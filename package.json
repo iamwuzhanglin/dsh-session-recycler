@@ -1,50 +1,55 @@
 {
   "name": "dsh-session-recycler",
-  "version": "0.2.2",
-  "description": "Real session deletion for DeepSeek Harness: delete a conversation record from the Web UI, with a trash bin to restore or purge it.",
-  "type": "module",
+  "version": "0.4.0",
+  "description": "DSH 会话管理插件：回收站恢复、子代理树清理、会话产物扫描与高亮、文件用途查询。支持 macOS / Windows / Linux。",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iamwuzhanglin/dsh-session-recycler.git"
+  },
+  "homepage": "https://github.com/iamwuzhanglin/dsh-session-recycler#readme",
+  "bugs": "https://github.com/iamwuzhanglin/dsh-session-recycler/issues",
   "keywords": [
     "deepseek-harness",
     "dsh",
     "dsh-plugin",
-    "cordis",
     "session",
     "session-management",
-    "trash"
+    "cleanup",
+    "recycle-bin",
+    "cross-platform"
   ],
+  "type": "module",
+  "main": "./lib/index.js",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
+    "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
   "files": [
     "lib",
     "cordis.patch.yml",
+    "icon.svg",
+    "screenshots.json",
+    "assets",
     "README.md",
+    "RELEASE.md",
     "LICENSE"
   ],
   "scripts": {
-    "test": "node test/host.test.mjs && node test/routes.test.mjs && node test/client.test.mjs"
+    "test": "node --test test/*.test.mjs"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
     "client": {
-      "platform": "web",
-      "inject": [
-        "@deepseek-ai/dsh-client-runtime"
-      ]
+      "platform": "web"
     }
   },
   "engines": {
-    "node": ">=20"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/iamwuzhanglin/dsh-session-recycler.git"
-  },
-  "homepage": "https://github.com/iamwuzhanglin/dsh-session-recycler#readme",
-  "bugs": "https://github.com/iamwuzhanglin/dsh-session-recycler/issues"
+    "node": "^22.15.0 || >=24.0.0",
+    "dsh": ">=0.2.0-rc.2"
+  }
 }
