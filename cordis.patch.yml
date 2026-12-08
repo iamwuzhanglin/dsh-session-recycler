@@ -1,4 +1,4 @@
 - insert:
-    - id: dsh-session-recycler
-      name: 'dsh-session-recycler'
+    - id: dsh-session-recycler-cross
+      name: 'dsh-session-recycler-cross'
       config: {}

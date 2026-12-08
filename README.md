@@ -1,6 +1,4 @@
-# dsh-session-recycler
-
-[English](README.en.md) | **中文**
+# dsh-session-recycler-cross
 
 DeepSeek Harness 的会话管理插件，**支持 macOS / Windows / Linux**。
 

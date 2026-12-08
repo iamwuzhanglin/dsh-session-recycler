@@ -1,4 +1,4 @@
-# dsh-session-recycler v0.4.0 发布说明
+# dsh-session-recycler-cross v0.5.0 发布说明
 
 这一版的主题是**跨平台**。上游 v0.3.0 只支持 Windows，在 macOS 上点一次
 「打开文件目录」就会把整个 DSH 宿主进程打崩。
