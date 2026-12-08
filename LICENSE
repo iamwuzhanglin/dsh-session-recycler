@@ -2,6 +2,9 @@ MIT License
 
 Copyright (c) 2026 WuZhangLin
 
+本项目的部分代码源自 zhezhi33/dsh-session-recycler（v0.3.0，MIT 协议），
+在此基础上做了跨平台改造与功能扩展。原始版权归其作者所有。
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
