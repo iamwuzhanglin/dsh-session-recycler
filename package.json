@@ -1,7 +1,7 @@
 {
-  "name": "dsh-session-recycler",
-  "version": "0.4.0",
-  "description": "DSH 会话管理插件：回收站恢复、子代理树清理、会话产物扫描与高亮、文件用途查询。支持 macOS / Windows / Linux。",
+  "name": "dsh-session-recycler-cross",
+  "version": "0.5.0",
+  "description": "跨平台的 DSH 会话管理插件：回收站恢复、子代理树清理、会话产物扫描与高亮、文件用途查询。支持 macOS / Windows / Linux。",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -17,7 +17,10 @@
     "session-management",
     "cleanup",
     "recycle-bin",
-    "cross-platform"
+    "cross-platform",
+    "macos",
+    "windows",
+    "linux"
   ],
   "type": "module",
   "main": "./lib/index.js",
@@ -31,7 +34,6 @@
     "lib",
     "cordis.patch.yml",
     "icon.svg",
-    "screenshots.json",
     "assets",
     "README.md",
     "RELEASE.md",
