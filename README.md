@@ -64,6 +64,8 @@ DSH 删一条对话，删掉的往往只是侧栏那一行；而这条对话到�
 |---|---|
 | `write` / `edit` 工具调用的 `file_path` | ✅ |
 | 命令行里的写入目标：`>` `>>` 重定向、`Set-Content` / `Out-File`、`New-Item -Path`、`Copy-Item` / `Move-Item` 的目标、`tar -czf` 输出 | ✅ |
+| 脚本里的落盘：Python `open(p, 'w'/'a'/'x')`、Node `createWriteStream(p)` | ✅ |
+| 相对路径（脚本里或重定向目标），按命令里的 `cd` 解析 | ✅ |
 | 会话期间被改动过的文件（mtime 兜底） | ✅ |
 | 写在**工作区之外**的路径（例如会话自己造的 `D:\buildtmp\verify-*.ps1`） | ✅ 照常列出与删除，但受上面第 3 条围栏约束 |
 | `read` / `grep` / `read_image` 打开过的文件 | ❌ 视图引用，不算 |

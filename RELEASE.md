@@ -1,4 +1,30 @@
-# dsh-session-recycler-cross v0.5.1 发布说明
+# dsh-session-recycler-cross v0.5.2 发布说明
+
+这一版修**产物识别漏文件**。一条会话用 Python 脚本生成了 4 个 CSV，
+插件只认出 1 个 README.md —— 用户勾了「同时删除文件产物」会以为删干净了，其实一个 CSV 都没删。
+
+## 根因
+
+产物识别只认两类写法：
+
+1. `write` / `edit` 工具调用的 `file_path`
+2. 命令行里的 shell 重定向和 PowerShell 的 `Set-Content` / `Out-File` / `New-Item`
+
+模型一旦改写成「`cd 目录 && python3 - <<EOF ... open('文件.csv','w') ... EOF`」，两个都命中不了：
+脚本里的 `open()` 不认识，而相对路径又落不到 cd 之后的那个目录上。
+
+## 改动
+
+- 识别脚本里的落盘：Python `open(path, 'w'|'a'|'x')`、Node `createWriteStream(path)`。
+  只认明确的写模式 —— `open(x, encoding='utf-8')` 这种只读写法不会被当成本次产物。
+- 命令里的 `cd` 会被跟踪：脚本里的相对路径按 cd 之后的目录解析成绝对路径。
+- 相对路径的 shell 写入目标（`python3 x.py > 结果.txt`）现在也能识别。
+  以前只认以 `/` 或盘符开头的绝对路径，相对路径整条漏掉。
+
+验证方式：拿真实会话语料跑同一份实现，识别结果从 1 个变成 5 个，与工作区里实际存在的文件一一对应；
+同一批命令里只读的 `open(..., encoding='utf-8')` 没有被误收。
+
+## 上一版（v0.5.1）：面板与侧栏对齐
 
 这一版修**面板和侧栏对不上**，另外按反馈做了几处减法。
 
