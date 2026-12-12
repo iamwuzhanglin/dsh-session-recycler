@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-recycler-cross",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "跨平台的 DSH 会话管理插件：回收站恢复、子代理树清理、会话产物扫描与高亮、文件用途查询。支持 macOS / Windows / Linux。",
   "license": "MIT",
   "repository": {
